@@ -25,7 +25,7 @@ tunisiennes derrière une seule API.
 | Passerelle | Statut |
 |---|---|
 | Flouci | ✅ client serveur, WebView, webhooks signés (testé contre le mock) |
-| Konnect | 🧪 mock seulement ; client prévu (voir limites 3 à 6) |
+| Konnect | ✅ client serveur, WebView, webhook `GET ?payment_ref=` (testé contre le mock ; voir limites 3 à 6) |
 | ClicToPay | ⛔ en attente : aucune documentation officielle accessible |
 
 ### Packages
@@ -95,6 +95,20 @@ final session = await flouci.createPayment(PaymentRequest(
 ));
 // → renvoyez session.toJson() à l'app
 final result = await flouci.verifyPayment(session.paymentId);
+```
+
+Konnect s'utilise de la même façon (même interface `PaymentGateway`) :
+
+```dart
+final konnect = KonnectGateway(
+  credentials: KonnectCredentials(apiKey: env['KONNECT_API_KEY']!,
+                                  receiverWalletId: env['KONNECT_WALLET_ID']!),
+  environment: KonnectEnvironment.sandbox,   // obligatoire : jamais de prod par accident
+  silentWebhook: true,                       // sinon successUrl/failUrl sont ignorés (limite 3)
+);
+// Webhook Konnect : GET https://api.shop.tn/webhooks/konnect?payment_ref=…
+final ref = KonnectGateway.paymentRefFromWebhook(request.requestedUri);
+if (ref != null) await konnect.verifyPayment(ref); // pas de signature : vérifier (limite 6)
 ```
 
 ### Côté app (Flutter)
@@ -169,7 +183,7 @@ API.
 | Gateway | Status |
 |---|---|
 | Flouci | ✅ server client, WebView, signed webhooks (tested against the mock) |
-| Konnect | 🧪 mock only; client planned (see limitations 3–6) |
+| Konnect | ✅ server client, WebView, `GET ?payment_ref=` webhook (tested against the mock; see limitations 3–6) |
 | ClicToPay | ⛔ on hold: no official documentation available |
 
 ### Packages
@@ -185,8 +199,8 @@ API.
 
 ### How it works: no keys in the app
 
-1. Your backend creates the payment with `FlouciGateway.createPayment` (secret
-   keys in its `.env`) and sends the `PaymentSession` JSON to the app.
+1. Your backend creates the payment with `FlouciGateway.createPayment` or
+   `KonnectGateway.createPayment` (secret keys in its `.env`) and sends the `PaymentSession` JSON to the app.
 2. `TnPayments.pay(context, session: ...)` opens the payment page in a WebView
    and detects the success/fail redirect.
 3. The app asks **your** backend to verify (`verifyPayment`); the gateway's

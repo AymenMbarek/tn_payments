@@ -14,6 +14,8 @@ gateways, plus Tunisian money helpers. No Flutter dependency.
 - `PaymentGateway` interface; `PaymentRequest`, `PaymentSession`,
   `PaymentResult`, `PaymentStatus`; sealed `TnPaymentException` hierarchy.
 - `FlouciGateway` — Flouci API v2 (`generate_payment`, `verify_payment`).
+- `KonnectGateway` — Konnect API v2 (`init-payment`, `GET /payments/:id`),
+  sandbox or production, `paymentRefFromWebhook`.
 - `FlouciWebhookVerifier` — `X-Flouci-Signature` (HMAC-SHA256) for webhook
   v1 and v2, 300 s replay window, constant-time comparison.
 - `Money` — TND in integer millimes (ISO 4217: `TND`, 788, 3 decimals),
@@ -63,13 +65,35 @@ final ok = verifier.verifyV2(
 // Then call verifyPayment before delivering, as the Flouci docs advise.
 ```
 
+### Konnect
+
+```dart
+final konnect = KonnectGateway(
+  credentials: KonnectCredentials(
+    apiKey: env['KONNECT_API_KEY']!,          // x-api-key, never committed
+    receiverWalletId: env['KONNECT_WALLET_ID']!,
+  ),
+  environment: KonnectEnvironment.sandbox,
+  silentWebhook: true, // successUrl/failUrl are ignored for non-silent webhooks
+);
+
+// Webhook: Konnect calls GET <webhook>?payment_ref=<id>. No signature is
+// documented, so always confirm with verifyPayment.
+final ref = KonnectGateway.paymentRefFromWebhook(request.requestedUri);
+if (ref != null) {
+  final result = await konnect.verifyPayment(ref);
+}
+```
+
 ## Known limitations
 
 Undocumented gateway behaviour and unconfirmed legal values are marked
 `TODO(doc)` in the code and listed in the
 [repository README](https://github.com/AymenMbarek/tn_payments#limites-connues).
 In short: Flouci redirect parameters and the meaning of `PREAUTH_SUCCESS` /
-`SYSTEM_FAILURE` are undocumented; VAT rates and the invoice stamp amount
+`SYSTEM_FAILURE` are undocumented; Konnect's `pending` covers both "failed"
+and "not attempted yet", its redirect parameters and webhook signature are
+undocumented; VAT rates and the invoice stamp amount
 must be passed explicitly; the Tunisian IBAN layout and Arabic wording need
 confirmation.
 

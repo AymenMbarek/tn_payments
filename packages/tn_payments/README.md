@@ -1,6 +1,6 @@
 # tn_payments
 
-Flutter SDK for Tunisian payment gateways (Flouci today; Konnect and
+Flutter SDK for Tunisian payment gateways (Flouci and Konnect today;
 ClicToPay planned). Your backend creates the payment, the app opens it in a
 WebView, detects the success/fail redirect and returns a typed
 `PaymentResult`. **No secret key in the app.**
