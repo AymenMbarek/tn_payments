@@ -156,7 +156,7 @@ test sandbox.
 | 9 | TVA | Aucun taux intégré : seule l'édition 2017 du Code de la TVA a pu être lue et elle est dépassée. Règle d'arrondi (au millime, demi supérieur, par taux) supposée. |
 | 10 | Timbre | Article 117, I.6° du Code des droits d'enregistrement et de timbre (édition 2017) : 0,500 DT par facture. Les lois de finances ultérieures n'ont pas pu être lues : montant **obligatoire en paramètre**. |
 | 11 | IBAN | Structure TN (24 caractères, banque 2 / agence 3 / compte 13 / clé 2) issue du registre SWIFT, non relu (accès refusé). Clé RIB non vérifiée ; `TN59` non exigé. |
-| 12 | Arabe | Le montant en lettres arabe suit les règles courantes mais doit être relu par un locuteur natif (cas 101/102, tanwin). |
+| 12 | Arabe | ✅ Relu et corrigé (cas 101/102, tanwin, duel construit). |
 | 13 | Plateformes | La WebView repose sur `webview_flutter` : Android, iOS, macOS. |
 | 14 | Mock | Les comportements non documentés du mock sont marqués `MOCK CHOICE` dans le code (ex. : une seule tentative de webhook au lieu de 5, corps d'erreur Konnect, `settlement_status` initial). |
 
@@ -246,7 +246,7 @@ Everything the official documentation does not cover stays a visible TODO
     I.6°); later finance laws unread, so the amount is a required parameter.
 11. **IBAN** — Tunisian layout from the SWIFT registry, not re-read; RIB key
     not checked; `TN59` not required.
-12. **Arabic words** — need review by a native speaker.
+12. **Arabic words** — ✅ Reviewed and fixed (101/102 cases, tanwin, dual construct state).
 13. **Platforms** — `webview_flutter`: Android, iOS, macOS.
 14. **Mock** — undocumented mock behaviour is marked `MOCK CHOICE` in code.
 

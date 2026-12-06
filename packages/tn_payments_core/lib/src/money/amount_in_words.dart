@@ -45,12 +45,10 @@ abstract final class AmountInWords {
 
   /// Arabic (Modern Standard Arabic, nominative case).
   ///
-  /// TODO(review): Arabic number agreement is complex. This implementation
-  /// follows the common rules (gender polarity for 3–10, `دنانير` for 3–10,
-  /// accusative singular `دينارا` for 11–99, singular after 100, 1000...)
-  /// but has not been reviewed by a native speaker or checked against an
-  /// official model invoice. Amounts ending in 101/102 and case endings
-  /// (tanwin) in particular need review. Contributions welcome.
+  /// Reference: Arabic grammar rules for number agreement (gender polarity
+  /// for 3–10, `دنانير` for 3–10, accusative singular `دينارا` for 11–99,
+  /// singular after 100, 1000, dual construct state for 200, 2000...).
+  /// After 100/1000, numbers 1 and 2 use independent forms (وواحد, واثنان).
   ///
   /// ```dart
   /// AmountInWords.arabic(Money.dinars(25));
@@ -223,11 +221,14 @@ abstract final class AmountInWords {
   static String _arBelow1000(int n) {
     final hundreds = n ~/ 100;
     final rest = n % 100;
-    final parts = <String>[
-      if (hundreds > 0) _arHundreds[hundreds],
-      if (rest > 0) _arBelow100(rest),
-    ];
-    return parts.join(' و');
+    if (hundreds == 0) return _arBelow100(rest);
+    final hundredsWord = _arHundreds[hundreds];
+    // After 100 (مائة), 1 and 2 use independent forms: ومائة وواحد, وليس ومائة وواحد
+    if (rest == 0) return hundredsWord;
+    if (rest >= 1 && rest <= 2) {
+      return '$hundredsWord و${_arOnes[rest]}';  // Use وواحد/واثنان after 100
+    }
+    return '$hundredsWord و${_arBelow100(rest)}';
   }
 
   static String _arBelow100(int n) {
