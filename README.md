@@ -32,10 +32,28 @@ tunisiennes derrière une seule API.
 
 | Package | Pour | Contenu |
 |---|---|---|
-| [`tn_payments_core`](packages/tn_payments_core) | Dart pur (backend) | modèles typés, `FlouciGateway`, vérification des webhooks, `Money`, IBAN, montant en lettres, TVA/timbre |
+| [`tn_payments_core`](packages/tn_payments_core) | Dart pur (backend) | modèles typés, `FlouciGateway`, `KonnectGateway`, vérification des webhooks, `Money`, IBAN, montant en lettres, TVA/timbre |
 | [`tn_payments`](packages/tn_payments) | Flutter (app) | `TnPayments.pay`, `TnPaymentView`, ré-exporte le core |
 | [`mock_gateway`](packages/mock_gateway) | tests | faux Flouci + Konnect (shelf), Dockerfile |
 | [`example/`](example) | démo | backend marchand + app Flutter |
+
+### Installation
+
+> 🕒 **Bientôt disponible sur pub.dev** : les paquets ne sont pas encore
+> publiés. En attendant, clonez le dépôt et lancez l'exemple (voir
+> « Démarrage rapide »).
+
+Une fois publiés :
+
+```bash
+dart pub add tn_payments_core     # backend Dart (clés secrètes, webhooks)
+flutter pub add tn_payments       # app Flutter (WebView ; ré-exporte le core)
+```
+
+| Paquet | pub.dev |
+|---|---|
+| `tn_payments_core` | pub.dev/packages/tn_payments_core (bientôt) |
+| `tn_payments` | pub.dev/packages/tn_payments (bientôt) |
 
 ### Principe : aucune clé dans l'app
 
@@ -170,8 +188,18 @@ test sandbox.
 
 ### Contribuer
 
-Voir [CONTRIBUTING.md](CONTRIBUTING.md) et le
-[code de conduite](CODE_OF_CONDUCT.md). Licence [MIT](LICENSE).
+Les contributions sont les bienvenues, surtout les **tests sur un vrai
+sandbox** (le mainteneur n'a pas de compte marchand).
+
+- Guide : [CONTRIBUTING.md](CONTRIBUTING.md) ;
+  [code de conduite](CODE_OF_CONDUCT.md).
+- Par où commencer : les issues
+  [good first issue](https://github.com/AymenMbarek/tn_payments/labels/good%20first%20issue)
+  et [help wanted](https://github.com/AymenMbarek/tn_payments/labels/help%20wanted),
+  ou [toutes les issues](https://github.com/AymenMbarek/tn_payments/issues).
+- Questions et idées : [Discussions](https://github.com/AymenMbarek/tn_payments/discussions).
+
+Licence [MIT](LICENSE).
 
 ---
 
@@ -189,13 +217,26 @@ API.
 ### Packages
 
 - [`tn_payments_core`](packages/tn_payments_core) — pure Dart, for your
-  backend: typed models, `FlouciGateway`, webhook verification, `Money`,
+  backend: typed models, `FlouciGateway`, `KonnectGateway`, webhook
+  verification, `Money`,
   IBAN, amounts in words, VAT/stamp duty.
 - [`tn_payments`](packages/tn_payments) — Flutter: `TnPayments.pay`,
   `TnPaymentView`; re-exports the core.
 - [`mock_gateway`](packages/mock_gateway) — fake Flouci + Konnect server
   (shelf) with a Dockerfile.
 - [`example/`](example) — merchant backend + Flutter app.
+
+### Installation
+
+> 🕒 **Coming soon to pub.dev**: the packages are not published yet. In the
+> meantime, clone the repository and run the example (see "Quick start").
+
+Once published:
+
+```bash
+dart pub add tn_payments_core     # Dart backend (secret keys, webhooks)
+flutter pub add tn_payments       # Flutter app (WebView; re-exports the core)
+```
 
 ### How it works: no keys in the app
 
@@ -252,6 +293,15 @@ Everything the official documentation does not cover stays a visible TODO
 
 ### Contributing
 
-Real sandbox test reports are very welcome — see
-[CONTRIBUTING.md](CONTRIBUTING.md). Code of conduct:
-[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). License: [MIT](LICENSE).
+Contributions are welcome, especially **real sandbox test reports** (the
+maintainer has no merchant account).
+
+- Guide: [CONTRIBUTING.md](CONTRIBUTING.md);
+  [code of conduct](CODE_OF_CONDUCT.md).
+- Where to start:
+  [good first issue](https://github.com/AymenMbarek/tn_payments/labels/good%20first%20issue)
+  and [help wanted](https://github.com/AymenMbarek/tn_payments/labels/help%20wanted)
+  issues, or [all issues](https://github.com/AymenMbarek/tn_payments/issues).
+- Questions and ideas: [Discussions](https://github.com/AymenMbarek/tn_payments/discussions).
+
+License: [MIT](LICENSE).
