@@ -10,6 +10,7 @@ export 'src/exceptions.dart';
 export 'src/gateway.dart';
 export 'src/gateways/flouci/flouci_gateway.dart';
 export 'src/gateways/flouci/flouci_webhook.dart';
+export 'src/gateways/konnect/konnect_gateway.dart';
 export 'src/models/payment_request.dart';
 export 'src/models/payment_result.dart';
 export 'src/models/payment_session.dart';
