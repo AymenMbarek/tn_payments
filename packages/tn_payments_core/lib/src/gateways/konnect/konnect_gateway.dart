@@ -31,7 +31,7 @@ enum KonnectEnvironment {
 /// Payment methods accepted on the Konnect page (`acceptedPaymentMethods`).
 ///
 /// Source: api-integration/endpoints/initiate-payment — "wallet, bank_card,
-/// e-DINAR. Defaults to ["wallet","bank_card","e-DINAR"]".
+/// e-DINAR. Defaults to `["wallet","bank_card","e-DINAR"]`".
 enum KonnectPaymentMethod {
   /// Konnect wallet.
   wallet('wallet'),

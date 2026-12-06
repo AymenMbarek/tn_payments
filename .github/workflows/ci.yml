@@ -47,6 +47,12 @@ jobs:
           (cd packages/tn_payments_core && dart pub publish --dry-run)
           (cd packages/tn_payments && flutter pub publish --dry-run)
 
+      # pub.dev generates the API docs with dartdoc: catch warnings early.
+      - name: API docs (dartdoc)
+        run: |
+          (cd packages/tn_payments_core && dart doc --dry-run)
+          (cd packages/tn_payments && dart doc --dry-run)
+
   mock-docker:
     runs-on: ubuntu-latest
     steps:
