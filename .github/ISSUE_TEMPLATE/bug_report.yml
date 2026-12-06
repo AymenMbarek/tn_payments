@@ -1,0 +1,36 @@
+name: Bug report / Rapport de bug
+description: Something does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ⚠️ Never paste API keys, tokens, card numbers or personal data.
+        ⚠️ Ne collez jamais de clés, tokens, numéros de carte ou données personnelles.
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options: [tn_payments, tn_payments_core, mock_gateway, example]
+    validations:
+      required: true
+  - type: dropdown
+    id: gateway
+    attributes:
+      label: Gateway / Passerelle
+      options: [Flouci, Konnect, ClicToPay, N/A]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / Que s'est-il passé ?
+      description: Steps to reproduce, expected vs actual behaviour.
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: Package version, `flutter --version`, platform (Android/iOS).
+      render: text

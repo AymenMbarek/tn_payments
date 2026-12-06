@@ -1,0 +1,35 @@
+name: Sandbox test report / Rapport de test sandbox
+description: You ran tn_payments against a real gateway sandbox — tell us what you saw.
+labels: [sandbox-report]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you! This library is only tested against a documentation-based mock;
+        your report helps close the "Known limitations" TODOs.
+        **Remove every key, token, card number and personal data before posting.**
+  - type: dropdown
+    id: gateway
+    attributes:
+      label: Gateway
+      options: [Flouci, Konnect, ClicToPay]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: tn_payments version / commit
+    validations:
+      required: true
+  - type: textarea
+    id: redirect
+    attributes:
+      label: Redirect URLs observed
+      description: Exact success/fail redirect URLs, with query parameter NAMES (redact values).
+  - type: textarea
+    id: differences
+    attributes:
+      label: Differences with the mock / the docs
+      description: Status values, error bodies, HTTP codes, webhook calls...
+    validations:
+      required: true

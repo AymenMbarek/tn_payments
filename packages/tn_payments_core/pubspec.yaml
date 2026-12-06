@@ -1,0 +1,25 @@
+name: tn_payments_core
+description: >-
+  Pure Dart core for Tunisian payments: typed models, Money in millimes,
+  IBAN check, amounts in words (FR/AR) and server clients (Flouci).
+version: 0.1.0
+repository: https://github.com/AymenMbarek/tn_payments/tree/main/packages/tn_payments_core
+issue_tracker: https://github.com/AymenMbarek/tn_payments/issues
+topics:
+  - payments
+  - tunisia
+  - flouci
+  - fintech
+  - money
+
+environment:
+  sdk: ^3.8.0
+
+resolution: workspace
+dependencies:
+  crypto: ^3.0.8
+  http: ^1.6.0
+  meta: ^1.18.0
+dev_dependencies:
+  lints: ^6.1.0
+  test: ^1.31.0

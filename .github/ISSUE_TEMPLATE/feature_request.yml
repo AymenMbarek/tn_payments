@@ -1,0 +1,17 @@
+name: Feature request / Demande de fonctionnalité
+description: Suggest an improvement.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Besoin
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal / Proposition
+      description: If it touches a gateway API, link the official documentation page.
+    validations:
+      required: true

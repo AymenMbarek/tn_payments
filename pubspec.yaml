@@ -1,0 +1,10 @@
+name: tn_payments_workspace
+description: Pub workspace for the tn_payments monorepo. Not published.
+publish_to: none
+
+environment:
+  sdk: ^3.8.0
+
+workspace:
+  - packages/tn_payments_core
+  - packages/tn_payments
