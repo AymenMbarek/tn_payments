@@ -20,6 +20,15 @@ Future<void> checkout(
     context,
     session: session,
     verify: verifyOnBackend,
+    // Optional: tn_payments has no Material dependency; wrap its view in
+    // your own Material page.
+    pageBuilder: (context, paymentView, close) => Scaffold(
+      appBar: AppBar(
+        title: const Text('Paiement'),
+        leading: CloseButton(onPressed: close),
+      ),
+      body: paymentView,
+    ),
   );
   if (!context.mounted) return;
   ScaffoldMessenger.of(context).showSnackBar(

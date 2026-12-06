@@ -8,6 +8,11 @@ and the packages use [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- `tn_payments` 0.1.1: no Material dependency (`package:flutter/widgets.dart`
+  only), `pageBuilder` for a custom page (e.g. Material), simpler default
+  page. The example app wraps the view in a Material `Scaffold`.
+
 ## [0.1.0] - 2026-12-06
 
 ### Added

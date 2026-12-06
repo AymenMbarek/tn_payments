@@ -138,6 +138,10 @@ final result = await TnPayments.pay(
 if (result.isPaid) { /* commande payée */ }
 ```
 
+`tn_payments` ne dépend pas de Material : pour un style Material (ou
+Cupertino), passez un `pageBuilder` — voir le
+[README du paquet](packages/tn_payments/README.md#your-own-page-material-cupertino).
+
 ### Utilitaires tunisiens (`tn_payments_core`)
 
 ```dart

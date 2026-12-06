@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:tn_payments_core/tn_payments_core.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -18,6 +18,9 @@ typedef TnPaymentErrorBuilder =
 /// before delivering anything — see [TnPayments.pay], which can do it for
 /// you.
 ///
+/// Only depends on `package:flutter/widgets.dart`: it works under
+/// `MaterialApp`, `CupertinoApp` or a plain `WidgetsApp`.
+///
 /// Supported platforms: those of `webview_flutter` (Android, iOS, macOS).
 class TnPaymentView extends StatefulWidget {
   /// Creates the view.
@@ -27,6 +30,7 @@ class TnPaymentView extends StatefulWidget {
     required this.onResult,
     this.errorBuilder,
     this.userAgent,
+    this.progressColor = const Color(0xFF1A73E8),
   });
 
   /// The payment created by your backend.
@@ -40,6 +44,9 @@ class TnPaymentView extends StatefulWidget {
 
   /// Optional user agent for the WebView.
   final String? userAgent;
+
+  /// Color of the loading bar shown at the top while the page loads.
+  final Color progressColor;
 
   @override
   State<TnPaymentView> createState() => _TnPaymentViewState();
@@ -121,12 +128,32 @@ class _TnPaymentViewState extends State<TnPaymentView> {
       children: [
         WebViewWidget(controller: _controller),
         if (_progress < 100)
-          LinearProgressIndicator(
-            value: _progress == 0 ? null : _progress / 100,
-          ),
+          _ProgressBar(progress: _progress, color: widget.progressColor),
       ],
     );
   }
+}
+
+/// Thin loading bar; a short segment is shown until progress is reported.
+class _ProgressBar extends StatelessWidget {
+  const _ProgressBar({required this.progress, required this.color});
+
+  final int progress;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: 'Loading',
+    value: '$progress%',
+    child: Align(
+      alignment: AlignmentDirectional.topStart,
+      child: FractionallySizedBox(
+        key: const ValueKey('tn-payments-progress'),
+        widthFactor: progress.clamp(10, 100) / 100,
+        child: SizedBox(height: 3, child: ColoredBox(color: color)),
+      ),
+    ),
+  );
 }
 
 class _DefaultError extends StatelessWidget {
@@ -142,11 +169,25 @@ class _DefaultError extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.wifi_off, size: 48),
-          const SizedBox(height: 16),
           Text(message, textAlign: TextAlign.center),
           const SizedBox(height: 16),
-          FilledButton(onPressed: onRetry, child: const Text('Retry')),
+          Semantics(
+            button: true,
+            child: GestureDetector(
+              onTap: onRetry,
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 12,
+                ),
+                decoration: BoxDecoration(
+                  border: Border.all(color: const Color(0xFF9E9E9E)),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: const Text('Retry'),
+              ),
+            ),
+          ),
         ],
       ),
     ),
