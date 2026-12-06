@@ -33,8 +33,11 @@ jobs:
       - name: Check formatting
         run: dart format --output=none --set-exit-if-changed .
 
+      # Errors and warnings fail the build. Infos are reported but not fatal:
+      # Flutter >= 3.47 deprecates package:flutter/material.dart in favour of
+      # package:material_ui, which would drop support for Flutter < 3.47.
       - name: Analyze
-        run: flutter analyze
+        run: flutter analyze --no-fatal-infos
 
       - name: Test
         run: ./tool/test_all.sh
