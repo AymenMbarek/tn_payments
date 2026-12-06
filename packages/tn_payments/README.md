@@ -35,9 +35,39 @@ if (result.isPaid) {
 
 - Without `verify`, the result is **unverified** (`verified: false`): use it
   for UI only.
-- Closing the page gives `PaymentStatus.cancelled`; if the server still
-  reports `pending`, the result stays `cancelled`.
-- Prefer your own layout? Use the `TnPaymentView` widget directly.
+- Closing the page (close button or Android back button) gives
+  `PaymentStatus.cancelled`; if the server still reports `pending`, the
+  result stays `cancelled`.
+
+## Your own page (Material, Cupertino...)
+
+The package only depends on `package:flutter/widgets.dart`, so it works
+with `MaterialApp`, `CupertinoApp` or a plain `WidgetsApp`. The default page
+is a simple top bar (title and close button) above the payment page, with a
+thin loading bar. `title` and `closeLabel` change its texts.
+
+To use your design system, pass a `pageBuilder`. It receives the payment
+view to place in your page, and a `close` callback that cancels the payment:
+
+```dart
+final result = await TnPayments.pay(
+  context,
+  session: session,
+  verify: myBackend.verifyPayment,
+  pageBuilder: (context, paymentView, close) => Scaffold(
+    appBar: AppBar(
+      title: const Text('Paiement'),
+      leading: CloseButton(onPressed: close),
+    ),
+    body: paymentView,
+  ),
+);
+```
+
+The Android back button still cancels the payment with a custom page.
+For full control (your own route, a bottom sheet, a tab...), put the
+`TnPaymentView` widget anywhere: it calls `onResult` with the unverified
+result, then verify it on your backend.
 
 ## Platform setup
 

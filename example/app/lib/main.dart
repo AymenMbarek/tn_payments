@@ -79,8 +79,16 @@ class _CheckoutPageState extends State<CheckoutPage> {
       final result = await TnPayments.pay(
         context,
         session: session,
-        title: 'Paiement ${_names[_gateway]} (mock)',
         verify: widget.backend.verifyPayment,
+        // tn_payments has no Material dependency: wrap its view in our own
+        // Material page.
+        pageBuilder: (context, paymentView, close) => Scaffold(
+          appBar: AppBar(
+            title: Text('Paiement ${_names[_gateway]} (mock)'),
+            leading: CloseButton(onPressed: close),
+          ),
+          body: paymentView,
+        ),
       );
       setState(() => _result = result);
     } on TnPaymentException catch (e) {

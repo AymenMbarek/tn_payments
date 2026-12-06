@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart'
+    show AppBar, CloseButton, MaterialApp, Scaffold;
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tn_payments/tn_payments.dart';
 import 'package:webview_flutter_platform_interface/webview_flutter_platform_interface.dart';
@@ -34,9 +36,7 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: TnPaymentView(session: session, onResult: (_) {}),
-        ),
+        host(TnPaymentView(session: session, onResult: (_) {})),
       );
       expect(platform.controller!.loaded, [session.paymentUrl]);
       expect(platform.controller!.javaScriptMode, JavaScriptMode.unrestricted);
@@ -48,9 +48,7 @@ void main() {
     ) async {
       final results = <PaymentResult>[];
       await tester.pumpWidget(
-        MaterialApp(
-          home: TnPaymentView(session: session, onResult: results.add),
-        ),
+        host(TnPaymentView(session: session, onResult: results.add)),
       );
       final delegate = platform.delegate!;
 
@@ -80,9 +78,7 @@ void main() {
     ) async {
       final results = <PaymentResult>[];
       await tester.pumpWidget(
-        MaterialApp(
-          home: TnPaymentView(session: session, onResult: results.add),
-        ),
+        host(TnPaymentView(session: session, onResult: results.add)),
       );
       platform.delegate!.onPageStarted!('https://shop.example/fail');
       expect(results.single.status, PaymentStatus.failed);
@@ -92,9 +88,7 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: TnPaymentView(session: session, onResult: (_) {}),
-        ),
+        host(TnPaymentView(session: session, onResult: (_) {})),
       );
       platform.delegate!.onWebResourceError!(
         const WebResourceError(
@@ -112,11 +106,28 @@ void main() {
       expect(find.byKey(const ValueKey('fake-webview')), findsOneWidget);
     });
 
+    testWidgets('loading bar follows progress and hides at 100 %', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        host(TnPaymentView(session: session, onResult: (_) {})),
+      );
+      const bar = ValueKey('tn-payments-progress');
+      expect(find.byKey(bar), findsOneWidget);
+      platform.delegate!.onProgress!(60);
+      await tester.pump();
+      expect(
+        tester.widget<FractionallySizedBox>(find.byKey(bar)).widthFactor,
+        0.6,
+      );
+      platform.delegate!.onProgress!(100);
+      await tester.pump();
+      expect(find.byKey(bar), findsNothing);
+    });
+
     testWidgets('sub-resource errors are ignored', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: TnPaymentView(session: session, onResult: (_) {}),
-        ),
+        host(TnPaymentView(session: session, onResult: (_) {})),
       );
       platform.delegate!.onWebResourceError!(
         const WebResourceError(
@@ -134,16 +145,19 @@ void main() {
     Future<Future<PaymentResult>> openPay(
       WidgetTester tester, {
       PaymentVerifier? verify,
+      TnPaymentPageBuilder? pageBuilder,
     }) async {
       late Future<PaymentResult> future;
       await tester.pumpWidget(
-        MaterialApp(
-          home: Builder(
-            builder: (context) => TextButton(
-              onPressed: () => future = TnPayments.pay(
+        host(
+          Builder(
+            builder: (context) => GestureDetector(
+              onTap: () => future = TnPayments.pay(
                 context,
                 session: session,
                 verify: verify,
+                title: 'Paiement',
+                pageBuilder: pageBuilder,
               ),
               child: const Text('Pay'),
             ),
@@ -194,7 +208,7 @@ void main() {
 
     testWidgets('closing the page gives cancelled', (tester) async {
       final future = await openPay(tester);
-      await tester.tap(find.byIcon(Icons.close));
+      await tester.tap(find.byKey(const ValueKey('tn-payments-close')));
       await settle(tester);
       final result = await future;
       expect(result.status, PaymentStatus.cancelled);
@@ -208,7 +222,7 @@ void main() {
         tester,
         verify: (_) async => serverSays(PaymentStatus.pending),
       );
-      await tester.tap(find.byIcon(Icons.close));
+      await tester.tap(find.byKey(const ValueKey('tn-payments-close')));
       await settle(tester);
       final result = await future;
       expect(result.status, PaymentStatus.cancelled);
@@ -220,9 +234,61 @@ void main() {
         tester,
         verify: (_) async => serverSays(PaymentStatus.success),
       );
-      await tester.tap(find.byIcon(Icons.close));
+      await tester.tap(find.byKey(const ValueKey('tn-payments-close')));
       await settle(tester);
       expect((await future).isPaid, isTrue);
+    });
+
+    testWidgets('default page: title, close button, no Material needed', (
+      tester,
+    ) async {
+      await openPay(tester);
+      expect(find.text('Paiement'), findsOneWidget);
+      expect(find.bySemanticsLabel('Close'), findsOneWidget);
+      expect(find.byKey(const ValueKey('fake-webview')), findsOneWidget);
+    });
+
+    testWidgets('system back button (Android) gives cancelled', (tester) async {
+      final future = await openPay(tester);
+      await tester.binding.handlePopRoute();
+      await settle(tester);
+      final result = await future;
+      expect(result.status, PaymentStatus.cancelled);
+      expect(find.byKey(const ValueKey('fake-webview')), findsNothing);
+    });
+
+    testWidgets('pageBuilder: Material wrapper with its own close button', (
+      tester,
+    ) async {
+      late Future<PaymentResult> future;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Builder(
+            builder: (context) => GestureDetector(
+              onTap: () => future = TnPayments.pay(
+                context,
+                session: session,
+                pageBuilder: (context, paymentView, close) => Scaffold(
+                  appBar: AppBar(
+                    title: const Text('Material'),
+                    leading: CloseButton(onPressed: close),
+                  ),
+                  body: paymentView,
+                ),
+              ),
+              child: const Text('Pay'),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('Pay'));
+      await settle(tester);
+      expect(find.text('Material'), findsOneWidget);
+      expect(find.byKey(const ValueKey('tn-payments-close')), findsNothing);
+
+      await tester.tap(find.byType(CloseButton));
+      await settle(tester);
+      expect((await future).status, PaymentStatus.cancelled);
     });
 
     testWidgets('verify errors propagate', (tester) async {
@@ -243,8 +309,17 @@ void main() {
   });
 }
 
-/// The indeterminate progress bar animates forever, so `pumpAndSettle`
-/// would time out: pump long enough for route transitions instead.
+/// Hosts [home] in a plain [WidgetsApp]: the package must not need Material.
+Widget host(Widget home) => WidgetsApp(
+  color: const Color(0xFF1A73E8),
+  pageRouteBuilder: <T>(settings, builder) => PageRouteBuilder<T>(
+    settings: settings,
+    pageBuilder: (context, _, _) => builder(context),
+  ),
+  home: home,
+);
+
+/// Pumps long enough for the route transitions.
 Future<void> settle(WidgetTester tester) async {
   await tester.pump();
   await tester.pump(const Duration(seconds: 1));

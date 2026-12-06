@@ -2,7 +2,7 @@ name: tn_payments
 description: >-
   Flutter SDK for Tunisian payment gateways (Flouci, Konnect): open a
   backend-created payment in a WebView and get a typed PaymentResult.
-version: 0.1.0
+version: 0.1.1
 repository: https://github.com/AymenMbarek/tn_payments/tree/main/packages/tn_payments
 issue_tracker: https://github.com/AymenMbarek/tn_payments/issues
 topics:
