@@ -99,6 +99,50 @@ void main() {
       });
     });
 
+    // Additional test cases for numbers beyond 100, 1000 (issue #1 review)
+    // These cases cover 101/102, 1001/2002 patterns that need native speaker validation
+    const edgeCases = {
+      // 101, 102: setelah 100 -> واو dengan bentuk independen
+      101: 'مائة وواحد دينار',
+      102: 'مائة واثنان دينار',
+      201: 'مائتان وواحد دينار',
+      202: 'مائتان واثنان دينار',
+      // 1001, 1002: dopo 1000 -> واو
+      1001: 'ألف وواحد دينار',
+      1002: 'ألف واثنان دينار',
+      2001: 'ألفان وواحد دينار',
+      2002: 'ألفان واثنان دينار',
+      // After 20,000+ scales
+      10001: 'عشرة آلاف وواحد دينار',
+      20001: 'عشرون ألفا وواحد دينار',  // dual construct after 20000
+      100001: 'مائة ألف وواحد دينار',
+      // 200001: dual harus Construct State
+      200001: 'مائتان ألف وواحد دينار',  // dual followed by noun
+      1000001: 'مليون وواحد دينار',
+      1010101: 'مليون وعشرة آلاف ومائة وواحد دينار',
+    };
+    edgeCases.forEach((dinars, words) {
+      test('edge case: $dinars DT', () {
+        expect(AmountInWords.arabic(Money.dinars(dinars)), words);
+      });
+    });
+
+    // Test mixed dinars and millimes
+    const millimeCases = {
+      '0,500': 'خمسمائة مليم',
+      '0,050': 'خمسون مليما',
+      '0,005': 'خمسة مليمات',
+      '1,001': 'دينار واحد ومليم واحد',
+      '1,010': 'دينار واحد وعشرة مليمات',  //plural after 10
+      '10,101': 'عشرة دنانير ومائة وواحد مليم',
+      '100,202': 'مائة دينار ومائتان واثنان مليم',
+    };
+    millimeCases.forEach((amount, words) {
+      test('$amount DT', () {
+        expect(AmountInWords.arabic(Money.parse(amount)), words);
+      });
+    });
+
     test('dinars and millimes', () {
       expect(
         AmountInWords.arabic(Money.parse('12,500')),
