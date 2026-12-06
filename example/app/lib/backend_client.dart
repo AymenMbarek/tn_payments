@@ -14,8 +14,13 @@ class BackendClient {
   final Uri baseUrl;
   final http.Client _client;
 
-  /// Asks the backend to create a payment.
-  Future<PaymentSession> createPayment(Money amount, {String? orderId}) async {
+  /// Asks the backend to create a payment with [gateway] (backend default
+  /// if `null`).
+  Future<PaymentSession> createPayment(
+    Money amount, {
+    TnGateway? gateway,
+    String? orderId,
+  }) async {
     final response = await _send(
       () => _client.post(
         baseUrl.resolve('/payments'),
@@ -23,6 +28,7 @@ class BackendClient {
         body: jsonEncode({
           'amountMillimes': amount.millimes,
           'orderId': ?orderId,
+          'gateway': ?gateway?.wireName,
         }),
       ),
     );

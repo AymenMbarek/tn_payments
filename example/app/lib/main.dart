@@ -47,6 +47,7 @@ class CheckoutPage extends StatefulWidget {
 
 class _CheckoutPageState extends State<CheckoutPage> {
   final _amount = TextEditingController(text: '40,300');
+  var _gateway = TnGateway.flouci;
   var _busy = false;
   PaymentResult? _result;
   String? _error;
@@ -71,13 +72,14 @@ class _CheckoutPageState extends State<CheckoutPage> {
     try {
       final session = await widget.backend.createPayment(
         amount,
+        gateway: _gateway,
         orderId: 'demo-${DateTime.now().millisecondsSinceEpoch}',
       );
       if (!mounted) return;
       final result = await TnPayments.pay(
         context,
         session: session,
-        title: 'Paiement Flouci (mock)',
+        title: 'Paiement ${_names[_gateway]} (mock)',
         verify: widget.backend.verifyPayment,
       );
       setState(() => _result = result);
@@ -135,6 +137,17 @@ class _CheckoutPageState extends State<CheckoutPage> {
             ),
           ],
           const SizedBox(height: 20),
+          SegmentedButton<TnGateway>(
+            segments: [
+              for (final g in _names.keys)
+                ButtonSegment(value: g, label: Text(_names[g]!)),
+            ],
+            selected: {_gateway},
+            onSelectionChanged: _busy
+                ? null
+                : (s) => setState(() => _gateway = s.single),
+          ),
+          const SizedBox(height: 12),
           FilledButton.icon(
             onPressed: _busy || amount == null ? null : _pay,
             icon: _busy
@@ -143,7 +156,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
                 : const Icon(Icons.lock_outline),
-            label: const Text('Payer avec Flouci'),
+            label: Text('Payer avec ${_names[_gateway]}'),
           ),
           const SizedBox(height: 20),
           if (_error != null)
@@ -157,6 +170,9 @@ class _CheckoutPageState extends State<CheckoutPage> {
     );
   }
 }
+
+/// Gateways offered by the example backend.
+const _names = {TnGateway.flouci: 'Flouci', TnGateway.konnect: 'Konnect'};
 
 class _ResultCard extends StatelessWidget {
   const _ResultCard({required this.result});

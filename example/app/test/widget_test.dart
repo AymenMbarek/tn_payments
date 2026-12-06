@@ -14,6 +14,10 @@ void main() {
       findsOneWidget,
     );
 
+    await tester.tap(find.text('Konnect'));
+    await tester.pump();
+    expect(find.text('Payer avec Konnect'), findsOneWidget);
+
     await tester.enterText(find.byType(TextField), 'abc');
     await tester.pump();
     final button = tester.widget<FilledButton>(find.byType(FilledButton));

@@ -1,7 +1,7 @@
 # tn_payments_example (app)
 
-Flutter demo of `tn_payments`: enter an amount, pay through the mock Flouci
-page, see the result verified by `example/backend`.
+Flutter demo of `tn_payments`: enter an amount, choose Flouci or Konnect, pay
+through the mock gateway page, see the result verified by `example/backend`.
 
 ```bash
 flutter run                                     # Android emulator / iOS simulator
