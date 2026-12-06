@@ -8,12 +8,14 @@ and the packages use [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-06
+
 ### Added
 - Monorepo scaffold (pub workspace), MIT license, community files, CI.
 - `tn_payments_core` 0.1.0: models, `PaymentGateway`, Flouci client and
   webhook verifier, Konnect client (`KonnectGateway`: init-payment,
-  get-payment-details, `payment_ref` webhook helper), `Money`, `AmountInWords` (FR/AR), `TunisianIban`, VAT
-  and stamp duty helpers.
+  get-payment-details, `payment_ref` webhook helper), `Money`,
+  `AmountInWords` (FR/AR), `TunisianIban`, VAT and stamp duty helpers.
 - `tn_payments` 0.1.0: `TnPayments.pay`, `TnPaymentView`.
 - `mock_gateway`: documentation-based Flouci + Konnect mock, Dockerfile.
 - `example/`: merchant backend (Flouci + Konnect), Flutter app with a
@@ -22,3 +24,6 @@ and the packages use [Semantic Versioning](https://semver.org/).
 ### Not yet
 - ClicToPay (no official documentation).
 - Tests against the real Flouci / Konnect sandboxes (contributions welcome).
+
+[Unreleased]: https://github.com/AymenMbarek/tn_payments/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/AymenMbarek/tn_payments/releases/tag/v0.1.0

@@ -1,6 +1,8 @@
 # tn_payments
 
 [![CI](https://github.com/AymenMbarek/tn_payments/actions/workflows/ci.yml/badge.svg)](https://github.com/AymenMbarek/tn_payments/actions/workflows/ci.yml)
+[![pub package](https://img.shields.io/pub/v/tn_payments_core.svg?label=tn_payments_core)](https://pub.dev/packages/tn_payments_core)
+[![pub package](https://img.shields.io/pub/v/tn_payments.svg?label=tn_payments)](https://pub.dev/packages/tn_payments)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **[Français](#français) · [English](#english)**
@@ -39,11 +41,7 @@ tunisiennes derrière une seule API.
 
 ### Installation
 
-> 🕒 **Bientôt disponible sur pub.dev** : les paquets ne sont pas encore
-> publiés. En attendant, clonez le dépôt et lancez l'exemple (voir
-> « Démarrage rapide »).
-
-Une fois publiés :
+Les deux paquets sont publiés sur pub.dev :
 
 ```bash
 dart pub add tn_payments_core     # backend Dart (clés secrètes, webhooks)
@@ -52,8 +50,8 @@ flutter pub add tn_payments       # app Flutter (WebView ; ré-exporte le core)
 
 | Paquet | pub.dev |
 |---|---|
-| `tn_payments_core` | pub.dev/packages/tn_payments_core (bientôt) |
-| `tn_payments` | pub.dev/packages/tn_payments (bientôt) |
+| `tn_payments_core` | [pub.dev/packages/tn_payments_core](https://pub.dev/packages/tn_payments_core) |
+| `tn_payments` | [pub.dev/packages/tn_payments](https://pub.dev/packages/tn_payments) |
 
 ### Principe : aucune clé dans l'app
 
@@ -228,10 +226,9 @@ API.
 
 ### Installation
 
-> 🕒 **Coming soon to pub.dev**: the packages are not published yet. In the
-> meantime, clone the repository and run the example (see "Quick start").
-
-Once published:
+Both packages are on pub.dev:
+[`tn_payments_core`](https://pub.dev/packages/tn_payments_core) and
+[`tn_payments`](https://pub.dev/packages/tn_payments).
 
 ```bash
 dart pub add tn_payments_core     # Dart backend (secret keys, webhooks)

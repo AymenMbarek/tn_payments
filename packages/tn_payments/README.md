@@ -1,5 +1,7 @@
 # tn_payments
 
+[![pub package](https://img.shields.io/pub/v/tn_payments.svg?label=tn_payments)](https://pub.dev/packages/tn_payments)
+
 Flutter SDK for Tunisian payment gateways (Flouci and Konnect today;
 ClicToPay planned). Your backend creates the payment, the app opens it in a
 WebView, detects the success/fail redirect and returns a typed

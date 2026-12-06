@@ -1,5 +1,7 @@
 # tn_payments_core
 
+[![pub package](https://img.shields.io/pub/v/tn_payments_core.svg?label=tn_payments_core)](https://pub.dev/packages/tn_payments_core)
+
 Pure Dart core of [tn_payments](https://github.com/AymenMbarek/tn_payments):
 typed payment models and **server-side** clients for Tunisian payment
 gateways, plus Tunisian money helpers. No Flutter dependency.
