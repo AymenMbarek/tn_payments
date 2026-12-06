@@ -8,3 +8,5 @@ environment:
 workspace:
   - packages/tn_payments_core
   - packages/tn_payments
+  - example/backend
+  - example/app

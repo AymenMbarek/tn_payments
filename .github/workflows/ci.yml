@@ -26,6 +26,10 @@ jobs:
       - name: Install dependencies (whole workspace)
         run: flutter pub get
 
+      - name: Install dependencies (mock_gateway, standalone for Docker)
+        working-directory: packages/mock_gateway
+        run: dart pub get
+
       - name: Check formatting
         run: dart format --output=none --set-exit-if-changed .
 
@@ -34,3 +38,15 @@ jobs:
 
       - name: Test
         run: ./tool/test_all.sh
+
+      - name: Publish dry run
+        run: |
+          (cd packages/tn_payments_core && dart pub publish --dry-run)
+          (cd packages/tn_payments && flutter pub publish --dry-run)
+
+  mock-docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the mock gateway image
+        run: docker build -t tn-payments-mock packages/mock_gateway

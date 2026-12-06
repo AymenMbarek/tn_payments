@@ -1,0 +1,19 @@
+name: tn_payments_example_backend
+description: Example merchant backend for tn_payments (creates and verifies Flouci payments).
+publish_to: none
+
+environment:
+  sdk: ^3.8.0
+
+resolution: workspace
+dependencies:
+  http: ^1.6.0
+  shelf: ^1.4.3
+  shelf_router: ^1.1.5
+  tn_payments_core: ^0.1.0
+dev_dependencies:
+  lints: ^6.1.0
+  mock_gateway:
+    path: ../../packages/mock_gateway
+  test: ^1.31.0
+
