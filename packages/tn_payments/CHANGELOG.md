@@ -1,4 +1,4 @@
-## 0.1.0 (unreleased)
+## 0.1.0
 
 - `TnPayments.pay`: opens a backend-created `PaymentSession` in a full-screen
   WebView and returns a `PaymentResult`, optionally verified by the backend.

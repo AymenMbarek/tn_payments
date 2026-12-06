@@ -1,4 +1,4 @@
-## 0.1.0 (unreleased)
+## 0.1.0
 
 - `PaymentGateway` interface and typed models: `PaymentRequest`,
   `PaymentSession`, `PaymentResult`, `PaymentStatus`, `TnGateway`.
